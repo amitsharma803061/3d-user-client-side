@@ -6,6 +6,9 @@ import AboutsUs from "../pages/AboutsUs/AboutsUs";
 import Pricing from "../pages/Pricing/Pricing";
 import BeRider from "../pages/BeRider/BeRider";
 import Services from "../pages/Services/Services";
+import AuthLayouts from "../MainLayouts/AuthLayouts";
+import Login from "../pages/Auth/Login/Login";
+import Register from "../pages/Auth/Register/Register";
 
 const router = createBrowserRouter([
   {
@@ -23,6 +26,7 @@ const router = createBrowserRouter([
       {
         path: "/coverage",
         Component: Coverage,
+        loader: () => fetch("/serverCenter.json").then((res) => res.json()),
       },
       {
         path: "/abouts-us",
@@ -35,6 +39,20 @@ const router = createBrowserRouter([
       {
         path: "/be-rider",
         Component: BeRider,
+      },
+    ],
+  },
+  {
+    path: "/",
+    Component: AuthLayouts,
+    children: [
+      {
+        path: "/login",
+        Component: Login,
+      },
+      {
+        path: "register",
+        Component: Register,
       },
     ],
   },

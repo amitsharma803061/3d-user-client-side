@@ -33,8 +33,8 @@ const Navbar = () => {
     </>
   );
   return (
-    <div className="w-full mx-auto h-25 navbar bg-base-300 shadow-xl top-5 rounded-2xl">
-      <div className="navbar-start">
+    <div className="w-full mx-auto h-25 navbar bg-base-300 shadow-xl rounded-2xl">
+      <div className="navbar-start p-5">
         <div className="dropdown">
           <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
             <svg
@@ -69,7 +69,10 @@ const Navbar = () => {
         <ul className=" menu-horizontal text-black/80 gap-7 px-1">{links}</ul>
       </div>
       <div className="navbar-end gap-2 mr-5">
-        <Link className="btn text-black border-none transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_20px_#2563eb,0_0_50px_#2563eb,0_0_100px_#2563eb] mb-5 mt-5">
+        <Link
+          to={"/login"}
+          className="btn text-black border-none transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_20px_#2563eb,0_0_50px_#2563eb,0_0_100px_#2563eb] mb-5 mt-5"
+        >
           Sing in
         </Link>
         <Link className="btn bg-[#dad72c] text-black border-none transition-all duration-300 hover:-translate-y-1 hover:bg-[#dad72c] hover:shadow-[0_0_20px_#dad72c,0_0_50px_#dad72c,0_0_100px_#dad72c]">
