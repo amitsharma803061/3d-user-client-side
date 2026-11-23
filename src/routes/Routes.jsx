@@ -9,6 +9,8 @@ import Services from "../pages/Services/Services";
 import AuthLayouts from "../MainLayouts/AuthLayouts";
 import Login from "../pages/Auth/Login/Login";
 import Register from "../pages/Auth/Register/Register";
+import PrivateRoute from "./PrivateRoute";
+import Parcel from "../pages/Parcels/Parcel";
 
 const router = createBrowserRouter([
   {
@@ -38,7 +40,20 @@ const router = createBrowserRouter([
       },
       {
         path: "/be-rider",
-        Component: BeRider,
+        element: (
+          <PrivateRoute>
+            <BeRider></BeRider>
+          </PrivateRoute>
+        ),
+      },
+      {
+        path: "/parcel",
+        element: (
+          <PrivateRoute>
+            <Parcel></Parcel>
+          </PrivateRoute>
+        ),
+        loader: () => fetch("/serverCenter.json").then((res) => res.json()),
       },
     ],
   },

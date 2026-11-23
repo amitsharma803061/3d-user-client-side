@@ -1,8 +1,18 @@
 import { Link, NavLink } from "react-router";
 import Logo from "../Logo/Logo";
 import { HiArrowUpRight } from "react-icons/hi2";
+import UseAuth from "../../hooks/UseAuth";
 
 const Navbar = () => {
+  const { user, logOut } = UseAuth();
+
+  const handleLogOut = () => {
+    logOut()
+      .then()
+      .catch((error) => {
+        console.log(error);
+      });
+  };
   const links = (
     <>
       <li>
@@ -18,6 +28,11 @@ const Navbar = () => {
       <li>
         <NavLink to={"/abouts-us"} className={"nav-item"}>
           Abouts Us
+        </NavLink>
+      </li>
+      <li>
+        <NavLink to={"/parcel"} className={"nav-item"}>
+          Send Parcel
         </NavLink>
       </li>
       <li>
@@ -61,21 +76,32 @@ const Navbar = () => {
             {links}
           </ul>
         </div>
-        <a className="ml-5">
+        <div className="ml-5">
           <Logo></Logo>
-        </a>
+        </div>
       </div>
       <div className="navbar-center hidden lg:flex">
         <ul className=" menu-horizontal text-black/80 gap-7 px-1">{links}</ul>
       </div>
+
       <div className="navbar-end gap-2 mr-5">
+        {user ? (
+          <a onClick={handleLogOut} className="btn">
+            Log out
+          </a>
+        ) : (
+          <Link
+            to={"/login"}
+            className="btn text-black border-none transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_20px_#2563eb,0_0_50px_#2563eb,0_0_100px_#2563eb] mb-5 mt-5"
+          >
+            Sing in
+          </Link>
+        )}
+
         <Link
           to={"/login"}
-          className="btn text-black border-none transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_20px_#2563eb,0_0_50px_#2563eb,0_0_100px_#2563eb] mb-5 mt-5"
+          className="btn bg-[#dad72c] text-black border-none transition-all duration-300 hover:-translate-y-1 hover:bg-[#dad72c] hover:shadow-[0_0_20px_#dad72c,0_0_50px_#dad72c,0_0_100px_#dad72c]"
         >
-          Sing in
-        </Link>
-        <Link className="btn bg-[#dad72c] text-black border-none transition-all duration-300 hover:-translate-y-1 hover:bg-[#dad72c] hover:shadow-[0_0_20px_#dad72c,0_0_50px_#dad72c,0_0_100px_#dad72c]">
           Be a Rider
         </Link>
         <Link className="w-10 h-10 bg-black rounded-full">

@@ -4,7 +4,7 @@ import authImage from "../assets/authImage.png";
 const AuthLayouts = () => {
   return (
     <div className="w-full mx-auto">
-      <div className="flex">
+      <div className="flex flex-col lg:flex-row">
         <div className="flex-1 p-10">
           <div className="">
             <Logo></Logo>
