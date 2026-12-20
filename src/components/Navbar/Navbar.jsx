@@ -45,6 +45,16 @@ const Navbar = () => {
           Be a Rider
         </NavLink>
       </li>
+
+      {user && (
+        <>
+          <li>
+            <NavLink to={"/dashboard/my-parcels"} className={"nav-item"}>
+              My Parcels
+            </NavLink>
+          </li>
+        </>
+      )}
     </>
   );
   return (

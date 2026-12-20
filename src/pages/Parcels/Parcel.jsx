@@ -1,13 +1,20 @@
 import { useForm, useWatch } from "react-hook-form";
 import { useLoaderData } from "react-router";
+import Swal from "sweetalert2";
+import useAxiosSecure from "../../hooks/useAxiosSecure";
+import UseAuth from "../../hooks/UseAuth";
 
 const Parcel = () => {
   const {
     register,
     handleSubmit,
     control,
-    formState: { errors },
+    // formState: { errors },
   } = useForm();
+
+  const { user } = UseAuth();
+
+  const axiosSecure = useAxiosSecure();
 
   const serviceCenters = useLoaderData();
   const regionsDuplicate = serviceCenters.map((c) => c.region);
@@ -45,6 +52,29 @@ const Parcel = () => {
       }
     }
     console.log("cost", cost);
+    data.cost = cost;
+
+    Swal.fire({
+      title: "Agree with the cost?",
+      text: `You will be charge ${cost}$!`,
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#3085d6",
+      cancelButtonColor: "#d33",
+      confirmButtonText: "I Agree!",
+    }).then((result) => {
+      if (result.isConfirmed)
+        // save the info to the database
+        axiosSecure.post("/parcels", data).then((res) => {
+          console.log("after saving parcel", res.data);
+        });
+
+      // Swal.fire({
+      //   title: "Deleted!",
+      //   text: "Your file has been deleted.",
+      //   icon: "success",
+      // });
+    });
   };
   return (
     <div className="bg-base-100 mt-10 mb-10 rounded-2xl">
@@ -129,6 +159,7 @@ const Parcel = () => {
                     <input
                       type="email"
                       {...register("senderEmail")}
+                      defaultValue={user?.email}
                       className="input w-full"
                       placeholder="Sender Email"
                     />
