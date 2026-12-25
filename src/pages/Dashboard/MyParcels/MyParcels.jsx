@@ -5,7 +5,7 @@ import { FaRegEdit } from "react-icons/fa";
 import { FaMagnifyingGlass } from "react-icons/fa6";
 import { FaTrash } from "react-icons/fa";
 import Swal from "sweetalert2";
-import { Link } from "react-router";
+// import { Link } from "react-router";
 
 const MyParcels = () => {
   const { user } = UseAuth();
@@ -58,6 +58,24 @@ const MyParcels = () => {
     });
   };
 
+  const handlePayment = async (parcel) => {
+    const paymentInfo = {
+      cost: parcel.cost,
+      parcelId: parcel._id,
+      senderEmail: parcel.senderEmaill,
+      parcelName: parcel.parcelName,
+    };
+
+    const res = await axiosSecure.post(
+      "/payment-checkout-session",
+      paymentInfo,
+    );
+    console.log(res.data.url);
+    //  jodi error thake
+    // window.location.href = res.data.url;
+    window.location.assign(res.data.url);
+  };
+
   if (isLoading) return <p>Loading parcels...</p>;
   if (isError) return <p>Error: {error.message}</p>;
 
@@ -90,9 +108,18 @@ const MyParcels = () => {
                   {parcel.paymentStatus === "paid" ? (
                     <span className="text-green-400">Paid</span>
                   ) : (
-                    <Link>
-                      <button className="btn btn-primary btn-sm">Pay</button>
-                    </Link>
+                    // ata cilo backend ar vitor theke kaj
+                    // <Link to={`/dashboard/payment/${parcel._id}`}>
+                    //   <button className="btn btn-primary btn-sm">Pay</button>
+                    // </Link>
+
+                    // handlePayment diye kaj
+                    <button
+                      onClick={() => handlePayment(parcel)}
+                      className="btn btn-primary btn-sm"
+                    >
+                      Pay
+                    </button>
                   )}
                 </td>
                 <td>{parcel.deliveryStatus}</td>
